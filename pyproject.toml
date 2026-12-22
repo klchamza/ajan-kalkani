@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ajan-kalkani"
+version = "0.1.0"
+description = "Local, read-only security audit for AI coding-agent configs (Claude Code, Cursor, VS Code/Copilot, Codex, Gemini CLI, Windsurf)."
+readme = "README.en.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+keywords = ["security", "mcp", "claude-code", "cursor", "copilot", "codex", "prompt-injection", "ai-agents"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Environment :: Console",
+  "Topic :: Security",
+  "License :: OSI Approved :: MIT License",
+]
+
+[project.urls]
+Homepage = "https://github.com/klchamza/ajan-kalkani"
+Issues = "https://github.com/klchamza/ajan-kalkani/issues"
+
+[project.scripts]
+ajan-kalkani = "ajan_kalkani.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
