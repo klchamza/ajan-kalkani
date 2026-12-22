@@ -1,0 +1,33 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Install and smoke test
+        run: |
+          pip install .
+          ajan-kalkani --list-rules
+          python examples/make_demo.py /tmp/ak-demo
+          ajan-kalkani /tmp/ak-demo/iyi-proje --home /tmp/ak-demo/iyi-home --no-color --fail-on medium
+          if ajan-kalkani /tmp/ak-demo/kotu-proje --home /tmp/ak-demo/kotu-home --no-color > /dev/null; then
+            echo "bad demo should fail"; exit 1
+          fi
