@@ -1,0 +1,17 @@
+🛡  Ajan Kalkanı 0.1.0  — kodlama ajanı ayar denetimi
+Hedef: /tmp/ak-demo/iyi-proje
+Ana dizin: /tmp/ak-demo/iyi-home
+Bulunan dosya: 13  (AGENTS.md, Claude Code, Cursor, Gemini CLI, OpenAI Codex, VS Code / Copilot)
+MCP sunucusu: 8
+
+[BİLGİ] AK701 Ajan gizli dosyayı okuyabilir
+    Yer: .env  (Tüm ajanlar / all agents, proje)
+    .env için Claude Code ve Cursor engeli var ama Codex, Gemini CLI, VS Code/Copilot dosya bazında okuma engellemiyor.
+    Kanıt: .env
+    Düzeltme: Claude Code için permissions.deny'a Read kuralı, Cursor için .cursorignore satırı ekle; mümkünse sırları proje klasörünün dışında tut.
+      Sırları proje klasörünün dışına taşı ya da gerçek değerleri sır yöneticisinden çek.
+
+────────────────────────────────────────────────────────────
+KRİTİK: 0  YÜKSEK: 0  ORTA: 0  DÜŞÜK: 0  BİLGİ: 1
+Puan: 100/100 (A)
+Not: Ajan Kalkanı hiçbir veriyi ağa göndermez ve hiçbir dosyayı değiştirmez.
